@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Vinay Wadhwa – Data Engineer</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #0b0f1a;
+      --surface: #111827;
+      --card: #1a1f32;
+      --accent: #c084fc;
+      --accent2: #f472b6;
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --border: #1e2d42;
+      --font-display: 'Playfair Display', Georgia, serif;
+      --font-body: 'DM Sans', sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.7;
+      min-height: 100vh;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1rem 3rem;
+      background: rgba(11,15,26,0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-logo {
+      font-family: var(--font-display);
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--text);
+      text-decoration: none;
+      letter-spacing: 0.01em;
+    }
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      letter-spacing: 0.03em;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--accent); }
+
+    /* ── SECTIONS ── */
+    section { padding: 6rem 0; scroll-margin-top: 70px; }
+    .container { max-width: 900px; margin: 0 auto; padding: 0 2rem; }
+
+    /* ── HERO ── */
+    #hero {
+      min-height: 100vh;
+      display: flex; align-items: center;
+      padding-top: 5rem;
+      position: relative;
+      overflow: hidden;
+    }
+    #hero::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse 80% 60% at 60% 40%, rgba(192,132,252,0.10) 0%, transparent 70%),
+                  radial-gradient(ellipse 50% 50% at 80% 80%, rgba(244,114,182,0.08) 0%, transparent 60%);
+      pointer-events: none;
+    }
+    .hero-badge {
+      display: inline-block;
+      background: rgba(192,132,252,0.12);
+      color: var(--accent);
+      border: 1px solid rgba(192,132,252,0.3);
+      padding: 0.35rem 1rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 1.5rem;
+    }
+    #hero h1 {
+      font-family: var(--font-display);
+      font-size: clamp(2.4rem, 6vw, 4rem);
+      font-weight: 700;
+      line-height: 1.1;
+      margin-bottom: 1.5rem;
+      color: #fff;
+    }
+    #hero h1 span { color: var(--accent); }
+    #hero p.lead {
+      font-size: 1.05rem;
+      color: var(--muted);
+      max-width: 640px;
+      margin-bottom: 2.5rem;
+    }
+    .hero-tags {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-bottom: 2.5rem;
+      line-height: 2;
+    }
+    .hero-tags strong { color: var(--text); }
+    .btn-row { display: flex; gap: 1rem; flex-wrap: wrap; }
+    .btn {
+      display: inline-block;
+      padding: 0.75rem 1.8rem;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      text-decoration: none;
+      transition: all 0.2s;
+      cursor: pointer;
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: #0b0f1a;
+    }
+    .btn-primary:hover { background: #d8b4fe; transform: translateY(-1px); }
+    .btn-outline {
+      background: transparent;
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .btn-outline:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-1px); }
+
+    /* ── SECTION TITLE ── */
+    .section-title {
+      font-family: var(--font-display);
+      font-size: 2rem;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 0.5rem;
+    }
+    .section-line {
+      width: 48px; height: 3px;
+      background: var(--accent);
+      border-radius: 2px;
+      margin-bottom: 2.5rem;
+    }
+
+    /* ── ABOUT ── */
+    #about .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 2fr;
+      gap: 3rem;
+      align-items: start;
+    }
+    .about-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 2rem;
+      text-align: center;
+    }
+    .avatar {
+      width: 100px; height: 100px;
+      background: linear-gradient(135deg, #7c3aed, #a855f7);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-family: var(--font-display);
+      font-size: 2.2rem;
+      font-weight: 700;
+      color: #fff;
+      margin: 0 auto 1rem;
+    }
+    .about-card h3 { font-size: 1.1rem; margin-bottom: 0.25rem; color: #fff; }
+    .about-card p { font-size: 0.85rem; color: var(--muted); }
+    .cert-list { margin-top: 1.5rem; display: flex; flex-direction: column; gap: 0.5rem; }
+    .cert-badge {
+      background: rgba(192,132,252,0.10);
+      border: 1px solid rgba(192,132,252,0.25);
+      color: var(--accent);
+      border-radius: 6px;
+      padding: 0.4rem 0.75rem;
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-align: left;
+    }
+    .about-text p { color: var(--muted); margin-bottom: 1rem; }
+
+    /* ── HIGHLIGHTS ── */
+    #highlights .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.25rem;
+    }
+    .highlight-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+    .highlight-card:hover { border-color: var(--accent); transform: translateY(-3px); }
+    .highlight-icon {
+      font-size: 1.5rem;
+      margin-bottom: 0.75rem;
+    }
+    .highlight-card p { font-size: 0.9rem; color: var(--muted); line-height: 1.6; }
+
+    /* ── EXPERIENCE ── */
+    #experience .timeline { display: flex; flex-direction: column; gap: 1.5rem; }
+    .exp-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.75rem;
+      position: relative;
+      transition: border-color 0.2s;
+    }
+    .exp-card:hover { border-color: var(--accent2); }
+    .exp-header { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.5rem; }
+    .exp-title { font-weight: 700; font-size: 1rem; color: #fff; }
+    .exp-company { color: var(--accent); font-size: 0.9rem; font-weight: 600; }
+    .exp-date {
+      font-size: 0.78rem;
+      color: var(--muted);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 0.2rem 0.6rem;
+      white-space: nowrap;
+    }
+    .exp-card ul { margin-top: 0.75rem; padding-left: 1.2rem; }
+    .exp-card ul li { font-size: 0.875rem; color: var(--muted); margin-bottom: 0.4rem; }
+
+    /* ── SKILLS ── */
+    #skills .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1.25rem;
+    }
+    .skill-group {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem;
+    }
+    .skill-group h4 {
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 1rem;
+    }
+    .skill-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    .skill-tag {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 0.3rem 0.7rem;
+      font-size: 0.78rem;
+      color: var(--text);
+    }
+
+    /* ── TESTIMONIALS ── */
+    #testimonials .testi-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+    }
+    .testi-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 2rem;
+      position: relative;
+    }
+    .testi-card::before {
+      content: '"';
+      position: absolute;
+      top: 1rem; left: 1.5rem;
+      font-family: var(--font-display);
+      font-size: 4rem;
+      color: var(--accent);
+      opacity: 0.3;
+      line-height: 1;
+    }
+    .testi-text {
+      font-size: 0.9rem;
+      color: var(--muted);
+      font-style: italic;
+      margin-bottom: 1.25rem;
+      padding-top: 1.5rem;
+    }
+    .testi-author { font-size: 0.82rem; font-weight: 600; color: var(--text); }
+    .testi-role { font-size: 0.78rem; color: var(--muted); }
+
+    /* ── CONTACT ── */
+    #contact .contact-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 3rem;
+      text-align: center;
+    }
+    #contact p { color: var(--muted); margin-bottom: 2rem; max-width: 520px; margin-left: auto; margin-right: auto; }
+    .social-row { display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap; margin-top: 2rem; }
+    .social-link {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.6rem 1.2rem;
+      font-size: 0.85rem;
+      color: var(--text);
+      text-decoration: none;
+      transition: all 0.2s;
+    }
+    .social-link:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-2px); }
+
+    /* ── FOOTER ── */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 2rem;
+      text-align: center;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+    footer a { color: var(--muted); text-decoration: none; margin: 0 0.75rem; }
+    footer a:hover { color: var(--accent); }
+
+    /* ── HAMBURGER ── */
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      padding: 4px;
+      background: none;
+      border: none;
+    }
+    .hamburger span {
+      display: block;
+      width: 24px;
+      height: 2px;
+      background: var(--text);
+      border-radius: 2px;
+      transition: all 0.3s ease;
+    }
+    .hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .hamburger.open span:nth-child(2) { opacity: 0; }
+    .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 700px) {
+      nav { padding: 1rem 1.5rem; position: fixed; }
+      .hamburger { display: flex; }
+      .nav-links {
+        display: none;
+        flex-direction: column;
+        gap: 0;
+        position: fixed;
+        top: 57px;
+        left: 0; right: 0;
+        background: rgba(11,15,26,0.98);
+        backdrop-filter: blur(12px);
+        border-bottom: 1px solid var(--border);
+        padding: 1rem 0;
+        z-index: 99;
+      }
+      .nav-links.open { display: flex; }
+      .nav-links li { width: 100%; }
+      .nav-links a {
+        display: block;
+        padding: 0.75rem 2rem;
+        font-size: 1rem;
+        border-bottom: 1px solid var(--border);
+      }
+      .nav-links li:last-child a { border-bottom: none; }
+      #about .about-grid { grid-template-columns: 1fr; }
+      #testimonials .testi-grid { grid-template-columns: 1fr; }
+      #contact .contact-box { padding: 2rem 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ── NAVIGATION ── -->
+<nav>
+  <a class="nav-logo" href="#hero">Vinay Wadhwa</a>
+  <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+    <span></span><span></span><span></span>
+  </button>
+  <ul class="nav-links" id="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#highlights">Highlights</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#testimonials">Testimonials</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- ── HERO ── -->
+<section id="hero">
+  <div class="container">
+    <div class="hero-badge">Data Engineer · Azure Cloud Expert · ETL Specialist</div>
+    <h1>Hi, I'm <span>Vinay Wadhwa.</span></h1>
+    <p class="lead">
+      Accomplished Data Engineer with 3.5+ years in architecting and refining scalable data pipelines, ETL workflows, and Azure-based data platforms.
+      Expert in Databricks, Delta Lake, and Synapse, turning raw data into strategic insights.
+      Fueled by passion to build resilient data ecosystems through Azure cloud prowess and Databricks expertise.
+    </p>
+    <p class="hero-tags">
+      <strong>Core Stack:</strong>
+      Python · SQL · PySpark · Scala · Azure Data Factory · Azure Databricks ·
+      Apache Spark · Google Cloud
+    </p>
+    <div class="btn-row">
+      <a class="btn btn-primary" href="#contact">Let's Connect</a>
+    </div>
+  </div>
+</section>
+
+<!-- ── ABOUT ── -->
+<section id="about">
+  <div class="container">
+    <h2 class="section-title">About Me</h2>
+    <div class="section-line"></div>
+    <div class="about-grid">
+      <div class="about-card">
+        <div class="avatar">VW</div>
+        <h3>Vinay Wadhwa</h3>
+        <p>Data Engineer</p>
+        <div class="cert-list">
+          <div class="cert-badge">☁ Databricks Certified Data Engineer Professional</div>
+          <div class="cert-badge">☁ Google Cloud Professional</div>
+          <div class="cert-badge">⭐ 5-Star HackerRank (Python &amp; SQL)</div>
+        </div>
+      </div>
+      <div class="about-text">
+        <p>
+          Dynamic Data Engineer dedicated to crafting scalable, high-performance data architectures. With 3.5+ years of practical expertise, I excel in developing resilient ETL pipelines, leveraging multi-cloud environments, and powering large-scale data-driven strategies.
+        </p>
+        <p>
+          Certified in Databricks with advanced proficiency in Apache Spark, I thrive on converting intricate data problems into streamlined, sustainable solutions.
+        </p>
+        <p>
+          Beyond technical work, I contribute to open source projects and hold top 5-star HackerRank ratings in Python and SQL. For me, exceptional data engineering fuses sharp analytical thinking with masterful technical execution.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── HIGHLIGHTS ── -->
+<section id="highlights" style="padding-top: 0;">
+  <div class="container">
+    <h2 class="section-title">Key Highlights</h2>
+    <div class="section-line"></div>
+    <div class="grid">
+      <div class="highlight-card">
+        <div class="highlight-icon">⚡</div>
+        <p>Design and optimize ETL pipelines reducing processing time by <strong>30%</strong> and improving efficiency by <strong>20%</strong>.</p>
+      </div>
+      <div class="highlight-card">
+        <div class="highlight-icon">☁</div>
+        <p>Deep expertise in multi-cloud platforms: <strong>Azure</strong> and <strong>Google Cloud</strong>.</p>
+      </div>
+      <div class="highlight-card">
+        <div class="highlight-icon">🗄️</div>
+        <p>Optimize database queries reducing execution time by <strong>2hrs</strong>.</p>
+      </div>
+      <div class="highlight-card">
+        <div class="highlight-icon">⭐</div>
+        <p><strong>5-star rank</strong> on HackerRank in Python and SQL.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── EXPERIENCE ── -->
+<section id="experience">
+  <div class="container">
+    <h2 class="section-title">Experience</h2>
+    <div class="section-line"></div>
+    <div class="timeline">
+
+      <div class="exp-card">
+        <div class="exp-header">
+          <div>
+            <div class="exp-title">Data Engineer</div>
+            <div class="exp-company">Cencora, Pune</div>
+          </div>
+          <div class="exp-date">Aug 2024 – Present</div>
+        </div>
+        <ul>
+          <li>Designed and implemented a Medallion (Bronze/Silver/Gold) Lakehouse architecture from scratch on Azure Databricks + Delta Lake, standardizing ingestion, refinement, and curated publishing for analytics consumption.</li>
+          <li>Played a key role in migration from EAP to Databricks, re-platforming legacy jobs into scalable Spark-based pipelines and establishing reusable transformation patterns.</li>
+          <li>Built end-to-end batch pipelines using Azure Data Factory + Databricks (PySpark/SparkSQL) to onboard data from multiple sources and deliver business-ready datasets.</li>
+          <li>Improved overall pipeline throughput by redesigning transformations, partitioning strategy, and Spark execution plans, reducing the daily load window by ~2 hours.</li>
+          <li>Optimized SQL and SparkSQL queries (join strategy, predicate pushdown, partition-aware filtering), reducing execution time by ~20% for critical transformations.</li>
+          <li>Implemented Delta Lake best practices including schema enforcement/evolution, optimized writes, and scalable table management to improve reliability.</li>
+          <li>Implemented data quality checks (statistical validation, rule-based checks, reconciliation) and standardized logging to support a zero-defect goal during UAT and production releases.</li>
+          <li>Used Azure Key Vault for secure secrets management and controlled access for source/target connectivity.</li>
+          <li>Mentored junior engineers via code reviews and hands-on guidance on Spark/SQL and pipeline best practices.</li>
+        </ul>
+      </div>
+
+      <div class="exp-card">
+        <div class="exp-header">
+          <div>
+            <div class="exp-title">Data Engineer</div>
+            <div class="exp-company">Course 5i, Mumbai</div>
+          </div>
+          <div class="exp-date">Aug 2022 – Aug 2024</div>
+        </div>
+        <ul>
+          <li>Developed and maintained ETL pipelines to process structured and unstructured data for analytics and reporting use cases.</li>
+          <li>Built Spark processing jobs using PySpark (DataFrames, RDD, SparkSQL) and applied performance tuning techniques to improve execution efficiency.</li>
+          <li>Wrote complex SQL and PL/SQL scripts for transformations, data extraction, and reporting; improved query performance through tuning and optimized design.</li>
+          <li>Designed and optimized data storage models using MySQL aligning schema/collections to workload and query patterns.</li>
+          <li>Supported automated testing and deployments via CI/CD pipelines, improving release reliability and environment consistency.</li>
+          <li>Documented ETL patterns, runbooks, and best practices to improve onboarding and long-term maintainability.</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ── SKILLS ── -->
+<section id="skills">
+  <div class="container">
+    <h2 class="section-title">Skills</h2>
+    <div class="section-line"></div>
+    <div class="skills-grid">
+      <div class="skill-group">
+        <h4>Languages</h4>
+        <div class="skill-tags">
+          <span class="skill-tag">Python</span>
+          <span class="skill-tag">SQL</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <h4>Big Data</h4>
+        <div class="skill-tags">
+          <span class="skill-tag">Apache Spark</span>
+          <span class="skill-tag">PySpark</span>
+          <span class="skill-tag">Databricks</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <h4>Cloud</h4>
+        <div class="skill-tags">
+          <span class="skill-tag">Azure</span>
+          <span class="skill-tag">Google Cloud</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <h4>ETL & Pipelines</h4>
+        <div class="skill-tags">
+          <span class="skill-tag">Azure Data Factory</span>
+          <span class="skill-tag">Airflow</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <h4>Databases</h4>
+        <div class="skill-tags">
+          <span class="skill-tag">PostgreSQL</span>
+          <span class="skill-tag">MySQL</span>
+          <span class="skill-tag">MongoDB</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── TESTIMONIALS ── -->
+<section id="testimonials">
+  <div class="container">
+    <h2 class="section-title">What People Say</h2>
+    <div class="section-line"></div>
+    <div class="testi-grid">
+      <div class="testi-card">
+        <p class="testi-text">
+          Vinay's data engineering and cloud platform skills are truly outstanding. His talent for streamlining complex ETL workflows and dramatically cutting processing times transformed our data infrastructure for the better.
+        </p>
+        <div class="testi-author">Senior Data Architect</div>
+        <div class="testi-role">Cencora</div>
+      </div>
+      <div class="testi-card">
+        <p class="testi-text">
+          His proficiency in multi-cloud environments and Databricks integration brought innovative solutions to our data challenges. The automation he implemented saved countless hours of manual work.
+        </p>
+        <div class="testi-author">Manager</div>
+        <div class="testi-role">Course5</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── CONTACT ── -->
+<section id="contact">
+  <div class="container">
+    <h2 class="section-title">Get In Touch</h2>
+    <div class="section-line"></div>
+    <div class="contact-box">
+      <p>
+        I'm open to new opportunities, collaborations, and consulting engagements.
+        Whether you have a project in mind or just want to connect, feel free to reach out!
+      </p>
+      <a class="btn btn-primary" href="mailto:vinaywadhwa58@gmail.com">Send a Mail</a>
+      <div class="social-row">
+        <a class="social-link" href="https://www.linkedin.com/in/vinay-wadhwa/" target="_blank">
+          💼 LinkedIn
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <p>
+    © 2025 Vinay Wadhwa. All rights reserved. &nbsp;|&nbsp;
+    <a href="https://www.linkedin.com/in/vinay-wadhwa/" target="_blank">Linked
+<script>
+  // Hamburger menu toggle
+  const hamburger = document.getElementById('hamburger');
+  const navLinks = document.getElementById('nav-links');
+
+  hamburger.addEventListener('click', () => {
+    hamburger.classList.toggle('open');
+    navLinks.classList.toggle('open');
+  });
+
+  // Close menu when a nav link is clicked
+  navLinks.querySelectorAll('a').forEach(link => {
+    link.addEventListener('click', () => {
+      hamburger.classList.remove('open');
+      navLinks.classList.remove('open');
+    });
+  });
+
+  // Active nav highlight on scroll
+  const sections = document.querySelectorAll('section[id]');
+  const navAnchors = document.querySelectorAll('.nav-links a');
+
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(section => {
+      const sectionTop = section.offsetTop - 80;
+      if (window.scrollY >= sectionTop) current = section.getAttribute('id');
+    });
+    navAnchors.forEach(link => {
+      link.style.color = '';
+      if (link.getAttribute('href') === '#' + current) {
+        link.style.color = 'var(--accent)';
+      }
+    });
+  });
+</script>
